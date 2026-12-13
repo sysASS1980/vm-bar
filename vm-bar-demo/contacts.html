@@ -4,106 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Контакты и бронь — Вечно молодой, бар, Самара</title>
-<meta name="description" content="Контакты бара «Вечно молодой» и бронирование стола. Самара, Ленинградская ул., 77. Демо-версия.">
+<meta name="description" content="Контакты бара «Вечно молодой» и бронирование стола. Самара, Ленинградская ул., 77.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="demo-note">Демо-версия сайта · бар «Вечно молодой», Самара</div>
 
-<div class="topbar">
-  <div class="wrap">
-    <span>Самара · Ленинградская ул., 77</span>
-    <a class="top-phone" href="tel:+79371872620">+7 (937) 187-26-20</a>
-  </div>
-</div>
-
-<header class="site-head">
-  <div class="wrap nav">
-    <a class="nav-brand" href="index.html">
-      <span class="logo">Вечно молодой</span>
-      <span class="nav-tag">бар · Самара</span>
-    </a>
-    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="index.html">Главная</a>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>бар · Самара</span></a>
+    <nav class="nav">
       <a href="menu.html">Меню</a>
       <a href="about.html">О нас</a>
       <a class="active" href="contacts.html">Контакты</a>
-      <a class="btn nav-cta" href="contacts.html#book">Забронировать</a>
+      <a class="btn-red" href="contacts.html#book">Бронь</a>
     </nav>
+    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
   </div>
 </header>
 
 <main>
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Контакты</div>
-        <h2>Как нас найти и забронировать</h2>
-        <p>Оставьте заявку — и мы подтвердим бронь.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <div class="cblock"><h4>Телефон</h4><a class="gold" href="tel:+79371872620">+7 (937) 187-26-20</a></div>
-          <div class="cblock"><h4>Адрес</h4><p>Самара, Ленинградская ул., 77</p></div>
-          <div class="cblock"><h4>Время работы</h4><p>Ежедневно · до 02:00</p></div>
-          <div class="map-ph">Интерактивная карта · Ленинградская ул., 77</div>
-        </div>
+  <div class="title-row">
+    <div>
+      <p class="kicker kicker-red">Контакты</p>
+      <h1 class="huge outline" style="font-size:clamp(38px,8vw,104px)">Бронь <span class="arrow"></span></h1>
+    </div>
+  </div>
 
-        <div class="book-form reveal" id="book">
-          <h3>Забронировать стол</h3>
-          <p class="form-sub">Заполните форму — администратор свяжется с вами для подтверждения.</p>
-          <form id="bookForm" novalidate>
-            <div class="frow">
-              <div class="field"><label for="name">Имя</label><input type="text" id="name" placeholder="Как к вам обращаться" required></div>
-              <div class="field"><label for="phone">Телефон</label><input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required inputmode="tel"></div>
-            </div>
-            <div class="frow">
-              <div class="field"><label for="date">Дата и время</label><input type="text" id="date" placeholder="Например, 14.12, 19:00"></div>
-              <div class="field"><label for="guests">Гостей</label><input type="number" id="guests" min="1" max="30" placeholder="4"></div>
-            </div>
-            <div class="field full"><label for="comment">Пожелания</label><textarea id="comment" rows="3" placeholder="Бильярд, стол у окна, особые просьбы"></textarea></div>
-            <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
-            <div class="form-ok" id="formOk">Заявка собрана. Мы перезвоним для подтверждения брони.</div>
-            <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
-          </form>
-        </div>
+  <section class="block" style="padding-top:26px">
+    <div class="grid2">
+      <div>
+        <div class="cblock"><h4>Телефон</h4><a href="tel:+79371872620" data-vm-href="phone"><b data-vm="phone">+7 (937) 187-26-20</b></a></div>
+        <div class="cblock"><h4>Адрес</h4><b data-vm="address">Самара, Ленинградская ул., 77</b></div>
+        <div class="cblock"><h4>Время работы</h4><b data-vm="hours">Ежедневно · до 02:00</b></div>
+        <div class="ph" style="min-height:220px;margin-top:18px"><span>карта · Ленинградская ул., 77</span></div>
+      </div>
+
+      <div id="book">
+        <h2 style="font-size:clamp(24px,4vw,40px)">Забронировать стол</h2>
+        <p class="muted" style="margin-top:8px;font-size:14px">Оставьте заявку — администратор свяжется для подтверждения. Заявка появится в админ-панели.</p>
+        <form class="form" id="bookForm" novalidate>
+          <div class="row2">
+            <div class="f"><label for="name">Имя</label><input id="name" type="text" placeholder="Как к вам обращаться" required></div>
+            <div class="f"><label for="phone">Телефон</label><input id="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
+          </div>
+          <div class="row2">
+            <div class="f"><label for="date">Дата и время</label><input id="date" type="text" placeholder="14.12, 19:00"></div>
+            <div class="f"><label for="guests">Гостей</label><input id="guests" type="number" min="1" max="30" placeholder="4"></div>
+          </div>
+          <div class="f"><label for="comment">Пожелания</label><textarea id="comment" rows="3" placeholder="Бильярд, стол у окна, особые просьбы"></textarea></div>
+          <button class="btn-red" type="submit" style="padding:14px">Отправить заявку</button>
+          <div class="form-ok" id="formOk">Заявка сохранена. Она видна в админ-панели → Заявки.</div>
+          <p class="form-note">Демо: данные сохраняются только в этом браузере и не отправляются на сервер.</p>
+        </form>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div><h5>Вечно молодой</h5><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
-      <div><h5>Контакты</h5><a href="tel:+79371872620">+7 (937) 187-26-20</a><a href="#">Самара, Ленинградская ул., 77</a><a href="#">ежедневно · до 02:00</a></div>
-      <div><h5>Бронь</h5><a class="btn" href="#book">Забронировать стол</a></div>
-    </div>
-    <div class="foot-bottom">© 2026 «Вечно молодой» · бар. Демо-версия сайта.</div>
+<footer class="ftr">
+  <div class="ftr-grid">
+    <div><h6>О баре</h6><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
+    <div><h6>Информация</h6><a href="#">Адрес и часы</a><a href="#">Как добраться</a></div>
+    <div><h6>Мы в сети</h6><a href="#">Telegram</a><a href="#">ВКонтакте</a></div>
+    <div><h6>Контакты</h6><a href="tel:+79371872620" data-vm-href="phone" data-vm="phone">+7 (937) 187-26-20</a><a href="#" data-vm="address">Самара, Ленинградская ул., 77</a></div>
   </div>
+  <div class="ftr-legal">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  var form=document.getElementById('bookForm');
-  var ok=document.getElementById('formOk');
-  if(!form)return;
+  var form=document.getElementById('bookForm'), ok=document.getElementById('formOk');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=document.getElementById('name'),phone=document.getElementById('phone'),valid=true;
-    if(!name.value.trim()){name.focus();valid=false;}
-    else if(!phone.value.trim()){phone.focus();valid=false;}
-    if(!valid)return;
+    var name=document.getElementById('name'), phone=document.getElementById('phone');
+    if(!name.value.trim()){name.focus();return;}
+    if(!phone.value.trim()){phone.focus();return;}
+    var payload={
+      name:name.value.trim(), phone:phone.value.trim(),
+      date:document.getElementById('date').value.trim(),
+      guests:document.getElementById('guests').value.trim(),
+      comment:document.getElementById('comment').value.trim()
+    };
+    window.VM.addBooking(Object.assign({created:new Date().toLocaleString('ru-RU')}, payload));
     ok.style.display='block';
-    form.querySelector('button[type=submit]').disabled=true;
-    var reset=document.createElement('button');
-    reset.type='button';reset.className='btn ghost';reset.style.width='100%';reset.style.marginTop='8px';
-    reset.textContent='Отправить ещё одну заявку';
-    reset.addEventListener('click',function(){form.reset();ok.style.display='none';form.querySelector('button[type=submit]').disabled=false;reset.remove();});
-    form.insertBefore(reset,form.querySelector('.form-note'));
+    form.reset();
+    if(window.VM.enabled()){ window.VM.apiOrder(payload); }
   });
 });
 </script>
