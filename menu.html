@@ -4,131 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Меню — Вечно молодой, бар, Самара</title>
-<meta name="description" content="Меню бара «Вечно молодой»: закуски, бургеры, тако, лапша, салаты, десерты. Самара, Ленинградская ул., 77. Демо-версия.">
+<meta name="description" content="Меню бара «Вечно молодой»: бургеры, тако, лапша, закуски, салаты, десерты. Самара, Ленинградская ул., 77.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="demo-note">Демо-версия сайта · бар «Вечно молодой», Самара</div>
 
-<div class="topbar">
-  <div class="wrap">
-    <span>Самара · Ленинградская ул., 77</span>
-    <a class="top-phone" href="tel:+79371872620">+7 (937) 187-26-20</a>
-  </div>
-</div>
-
-<header class="site-head">
-  <div class="wrap nav">
-    <a class="nav-brand" href="index.html">
-      <span class="logo">Вечно молодой</span>
-      <span class="nav-tag">бар · Самара</span>
-    </a>
-    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="index.html">Главная</a>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>бар · Самара</span></a>
+    <nav class="nav">
       <a class="active" href="menu.html">Меню</a>
       <a href="about.html">О нас</a>
       <a href="contacts.html">Контакты</a>
-      <a class="btn nav-cta" href="contacts.html#book">Забронировать</a>
+      <a href="admin.html">Админка</a>
+      <a class="btn-red" href="contacts.html#book">Бронь</a>
     </nav>
+    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
   </div>
 </header>
 
 <main>
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Меню</div>
-        <h2>Еда, за которой возвращаются</h2>
-        <p>Бургеры, тако, лапша и закуски. Цены — по данным заведения.</p>
-      </div>
-
-      <div class="tabbar reveal">
-        <button class="tab active" data-tab="burgers">Бургеры</button>
-        <button class="tab" data-tab="taco">Тако</button>
-        <button class="tab" data-tab="noodles">Лапша</button>
-        <button class="tab" data-tab="snacks">Закуски</button>
-        <button class="tab" data-tab="salads">Салаты</button>
-        <button class="tab" data-tab="desserts">Десерты</button>
-      </div>
-
-      <div class="mgroup reveal" data-panel="burgers">
-        <h3>Бургеры</h3>
-        <div class="dish"><div><div class="nm">Чизбургер</div><div class="sub">бифштекс, чеддер, барбекю, горчичный соус</div></div><span class="pr">480 ₽</span></div>
-        <div class="dish"><div><div class="nm">Кимчи</div><div class="sub">бифштекс, чеддер, кимчи</div></div><span class="pr">580 ₽</span></div>
-        <div class="dish"><div><div class="nm">Рояль</div><div class="sub">бифштекс, чеддер, бекон, помидор</div></div><span class="pr">580 ₽</span></div>
-        <div class="dish"><div><div class="nm">Ультрачиз</div><div class="sub">бифштекс ×2, очень много чеддера, бекон</div></div><span class="pr">630 ₽</span></div>
-        <div class="dish"><div><div class="nm">Медовая курочка</div><div class="sub">хрустящее филе, салат, острый мед</div></div><span class="pr">580 ₽</span></div>
-      </div>
-
-      <div class="mgroup reveal" data-panel="taco" style="display:none">
-        <h3>Тако</h3>
-        <div class="dish"><div><div class="nm">Аль Пастор</div><div class="sub">маринованная свинина, чипотле, ананас</div></div><span class="pr">420 ₽</span></div>
-        <div class="dish"><div><div class="nm">Эль Полло</div><div class="sub">бедро цыпленка, трюфельный айоли, салат</div></div><span class="pr">420 ₽</span></div>
-        <div class="dish"><div><div class="nm">Де Камарон</div><div class="sub">креветки, карри, вяленые томаты</div></div><span class="pr">420 ₽</span></div>
-        <div class="dish"><div><div class="nm">Карне Пикада</div><div class="sub">рубленая говядина, барбекю, чеддер</div></div><span class="pr">420 ₽</span></div>
-      </div>
-
-      <div class="mgroup reveal" data-panel="noodles" style="display:none">
-        <h3>Лапша / Удон</h3>
-        <div class="dish"><div><div class="nm">Хияши Эби Рамен</div><div class="sub">холодный сёю рамен с креветками и свежими овощами</div></div><span class="pr">550 ₽</span></div>
-        <div class="dish"><div><div class="nm">Удон с рубленой говядиной</div><div class="sub">жареный удон с говядиной и паприкой, наваристый бульон</div></div><span class="pr">550 ₽</span></div>
-        <div class="dish"><div><div class="nm">Удон с креветками</div><div class="sub">креветки, соус пад-тай, ростки сои, арахис</div></div><span class="pr">590 ₽</span></div>
-        <div class="dish"><div><div class="nm">Удон с цыпленком</div><div class="sub">цыпленок с вертела, яйцо адзитама, соус тонкацу</div></div><span class="pr">520 ₽</span></div>
-      </div>
-
-      <div class="mgroup reveal" data-panel="snacks" style="display:none">
-        <h3>Закуски</h3>
-        <div class="dish"><div><div class="nm">Жареный чеддер</div><div class="sub">со сметаной и острым медом</div></div><span class="pr">390 ₽</span></div>
-        <div class="dish"><div><div class="nm">Картофель фри</div><div class="sub"></div></div><span class="pr">270 ₽</span></div>
-        <div class="dish"><div><div class="nm">Батат фри</div><div class="sub">добавь любимый соус</div></div><span class="pr">370 ₽</span></div>
-        <div class="dish"><div><div class="nm">Начос с гуакамоле</div><div class="sub"></div></div><span class="pr">300 ₽</span></div>
-        <div class="dish"><div><div class="nm">Байтсы куриные</div><div class="sub">филе цыпленка в панировке со сладким чили и кунжутом</div></div><span class="pr">400 ₽</span></div>
-        <div class="dish"><div><div class="nm">Хрустящие куриные крылья</div><div class="sub">с соусом шрирача / блючиз / сырный</div></div><span class="pr">400 ₽</span></div>
-        <div class="dish"><div><div class="nm">Картошка биф</div><div class="sub">рубленая говядина, чеддер, барбекю</div></div><span class="pr">490 ₽</span></div>
-        <div class="dish"><div><div class="nm">Картошка с курицей</div><div class="sub">бедро цыпленка, овощи, карри, ранч</div></div><span class="pr">490 ₽</span></div>
-      </div>
-
-      <div class="mgroup reveal" data-panel="salads" style="display:none">
-        <h3>Салаты</h3>
-        <div class="dish"><div><div class="nm">Салат с креветками</div><div class="sub">хрустящий салат, креветки, огурец, ореховый соус</div></div><span class="pr">520 ₽</span></div>
-        <div class="dish"><div><div class="nm">Тако-салат с цыпленком</div><div class="sub">хрустящий салат, цыпленок с вертела, бекон, соус ранч, начос</div></div><span class="pr">520 ₽</span></div>
-      </div>
-
-      <div class="mgroup reveal" data-panel="desserts" style="display:none">
-        <h3>Десерты</h3>
-        <div class="dish"><div><div class="nm">Себастьян</div><div class="sub">чизкейк Сан-Себастьян</div></div><span class="pr">450 ₽</span></div>
-      </div>
-
-      <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px;padding:0 20px">Демонстрационный ассортимент по данным заведения. Наличие и цены уточняйте у официанта.</p>
+  <div class="title-row">
+    <div>
+      <p class="kicker kicker-red">Меню бара</p>
+      <h1 class="huge outline" style="font-size:clamp(38px,8vw,104px)">Еда <span class="arrow"></span></h1>
     </div>
+    <span class="kicker">Обновляется в админ-панели</span>
+  </div>
+
+  <section class="block" style="padding-top:26px">
+    <div class="tabs" id="tabs"></div>
+    <div id="panels"></div>
+    <p style="color:#6f6f6f;font-size:12px;margin-top:22px">Демонстрационный ассортимент. Наличие и цены уточняйте у официанта.</p>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div><h5>Вечно молодой</h5><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
-      <div><h5>Контакты</h5><a href="tel:+79371872620">+7 (937) 187-26-20</a><a href="#">Самара, Ленинградская ул., 77</a><a href="#">ежедневно · до 02:00</a></div>
-      <div><h5>Бронь</h5><a class="btn" href="contacts.html#book">Забронировать стол</a></div>
-    </div>
-    <div class="foot-bottom">© 2026 «Вечно молодой» · бар. Демо-версия сайта.</div>
+<footer class="ftr">
+  <div class="ftr-grid">
+    <div><h6>О баре</h6><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
+    <div><h6>Информация</h6><a href="#">Адрес и часы</a><a href="#">Как добраться</a></div>
+    <div><h6>Мы в сети</h6><a href="#">Telegram</a><a href="#">ВКонтакте</a></div>
+    <div><h6>Контакты</h6><a href="tel:+79371872620" data-vm-href="phone" data-vm="phone">+7 (937) 187-26-20</a><a href="#" data-vm="address">Самара, Ленинградская ул., 77</a></div>
   </div>
+  <div class="ftr-legal">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+<script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  var tabs=document.querySelectorAll('.tab');
-  var panels=document.querySelectorAll('.mgroup[data-panel]');
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      var id=t.getAttribute('data-tab');
-      tabs.forEach(function(x){x.classList.toggle('active',x===t);});
-      panels.forEach(function(p){p.style.display=(p.getAttribute('data-panel')===id)?'block':'none';});
+  var menu=window.VM.getMenu();
+  var tabsEl=document.getElementById('tabs');
+  var panelsEl=document.getElementById('panels');
+
+  menu.forEach(function(cat, idx){
+    var b=document.createElement('button');
+    b.type='button';
+    b.textContent=cat.title;
+    if(idx===0) b.className='active';
+    b.addEventListener('click',function(){
+      tabsEl.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      panelsEl.querySelectorAll('.mgroup').forEach(function(p){p.classList.remove('on');});
+      document.getElementById('p-'+cat.id).classList.add('on');
     });
+    tabsEl.appendChild(b);
+
+    var panel=document.createElement('div');
+    panel.className='mgroup'+(idx===0?' on':'');
+    panel.id='p-'+cat.id;
+    var h='<h3 class="grp-title">'+cat.title+'</h3>';
+    (cat.items||[]).forEach(function(it){
+      h+='<div class="dish"><div><div class="n">'+esc(it.name)+'</div>'+
+         (it.desc?'<div class="s">'+esc(it.desc)+'</div>':'')+
+         '</div><div class="p">'+it.price+' ₽</div></div>';
+    });
+    panel.innerHTML=h;
+    panelsEl.appendChild(panel);
   });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 });
 </script>
 </body>

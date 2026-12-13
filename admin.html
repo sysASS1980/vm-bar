@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель — Вечно молодой (демо)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .adm{max-width:1400px;margin:0 auto;padding:26px 24px 60px}
+  .adm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .adm-tabs{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 26px}
+  .adm-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font-family:var(--cond);text-transform:uppercase;font-size:13px;letter-spacing:.1em;font-weight:700;padding:10px 0;cursor:pointer}
+  .adm-tabs button.active{color:#fff;border-bottom-color:var(--red)}
+  .panel{display:none}.panel.on{display:block}
+  .note{border:1px solid rgba(227,6,19,.5);background:rgba(227,6,19,.08);padding:12px 14px;font-size:12.5px;color:#e9c9c9;margin-bottom:22px}
+  .login{max-width:420px;margin:60px auto;border:1px solid var(--line);padding:26px;background:#121212}
+  .login h2{margin-bottom:6px}
+  .login p{color:var(--dim);font-size:13px;margin-bottom:18px}
+  .bk{border:1px solid var(--line);background:#121212;padding:14px;margin-bottom:12px}
+  .bk .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .bk .who{font-family:var(--cond);text-transform:uppercase;font-size:15px;font-weight:700;letter-spacing:.04em}
+  .bk .meta{color:var(--dim);font-size:12.5px;margin-top:6px}
+  .bk .x{background:none;border:1px solid var(--line);color:#bbb;cursor:pointer;padding:4px 10px;font-size:12px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em}
+  .bk .x:hover{border-color:var(--red);color:#fff}
+  .cat{margin-bottom:26px}
+  .cat h3{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .item{display:grid;grid-template-columns:1.6fr 1.4fr 90px 40px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+  .item input{background:#151515;border:1px solid var(--line);color:#fff;padding:8px;font-size:13px;font-family:inherit;width:100%}
+  .item input.p{text-align:right}
+  .item .del{background:none;border:1px solid var(--line);color:#bbb;cursor:pointer;height:32px;font-size:14px}
+  .item .del:hover{border-color:var(--red);color:#fff}
+  .add{background:none;border:1px dashed var(--line);color:var(--dim);cursor:pointer;padding:9px;width:100%;font-family:var(--cond);text-transform:uppercase;font-size:12px;letter-spacing:.1em;margin-top:10px}
+  .add:hover{border-color:var(--red);color:#fff}
+  .grid-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+  .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .mono{font-family:var(--cond);letter-spacing:.06em}
+  @media(max-width:760px){.item{grid-template-columns:1fr 1fr;}.item input.p{text-align:left}.grid-settings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-note">Демо · админ-панель бара «Вечно молодой»</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>админ-панель</span></a>
+    <nav class="nav">
+      <a href="index.html">Сайт</a>
+      <a class="active" href="admin.html">Админка</a>
+      <a class="btn-red" href="#" id="logoutBtn" style="display:none">Выйти</a>
+    </nav>
+    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main class="adm" id="app">
+  <!-- LOGIN -->
+  <div class="login" id="loginBox">
+    <h2>Вход</h2>
+    <p>Демо-доступ. Пароль: <b class="mono">admin</b></p>
+    <div class="form">
+      <div class="f"><label for="pw">Пароль</label><input id="pw" type="password" placeholder="admin"></div>
+      <button class="btn-red" id="loginBtn" type="button" style="padding:12px">Войти</button>
+      <p class="form-note">Это демонстрационная защита (только в браузере), не настоящая авторизация.</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" style="display:none">
+    <div class="adm-top">
+      <div>
+        <p class="kicker kicker-red">Панель управления</p>
+        <h1 style="font-size:clamp(26px,4vw,44px)">Админка</h1>
+      </div>
+      <span class="kicker" id="storageState"></span>
+    </div>
+
+    <div class="note" id="storeWarn" style="display:none">
+      Внимание: браузер блокирует localStorage в этом окне (превью). Изменения сохранятся только до перезагрузки.
+    </div>
+
+    <div class="adm-tabs">
+      <button class="active" data-tab="orders">Заявки (<span id="ordersCount">0</span>)</button>
+      <button data-tab="menu">Меню</button>
+      <button data-tab="settings">Настройки</button>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="panel on" data-panel="orders">
+      <div id="ordersList"></div>
+      <div class="act">
+        <button class="btn-line" id="clearOrders" type="button">Очистить все</button>
+      </div>
+      <p class="form-note">Заявки приходят из формы на странице «Контакты».</p>
+    </div>
+
+    <!-- MENU -->
+    <div class="panel" data-panel="menu">
+      <div id="menuEditor"></div>
+      <div class="act">
+        <button class="btn-red" id="addCat" type="button">Добавить раздел</button>
+        <button class="btn-line" id="saveMenu" type="button">Сохранить меню</button>
+        <button class="btn-line" id="resetMenu" type="button">Сбросить к исходному</button>
+      </div>
+      <p class="form-note">Изменения сразу видны на странице «Меню».</p>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="panel" data-panel="settings">
+      <div class="grid-settings">
+        <div class="f"><label>Телефон (для показа)</label><input id="s-phone"></div>
+        <div class="f"><label>Телефон (для tel:)</label><input id="s-phoneHref"></div>
+        <div class="f"><label>Адрес</label><input id="s-address"></div>
+        <div class="f"><label>Часы работы</label><input id="s-hours"></div>
+        <div class="f"><label>Рейтинг</label><input id="s-rating"></div>
+        <div class="f"><label>Число отзывов</label><input id="s-reviews"></div>
+      </div>
+      <div class="act"><button class="btn-red" id="saveSettings" type="button">Сохранить настройки</button></div>
+      <p class="form-note">Подставляются на всех страницах сайта (шапка, футер, контакты).</p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+(function(){
+  var AUTH='vm_admin_auth_v1';
+  var app=document.getElementById('app');
+  var loginBox=document.getElementById('loginBox');
+  var dash=document.getElementById('dash');
+  var logoutBtn=document.getElementById('logoutBtn');
+
+  function isAuth(){ try{return localStorage.getItem(AUTH)==='1';}catch(e){return window.__auth===true;} }
+  function setAuth(v){ try{ v?localStorage.setItem(AUTH,'1'):localStorage.removeItem(AUTH); }catch(e){ window.__auth=v; } }
+
+  function showDash(){
+    loginBox.style.display='none';
+    dash.style.display='block';
+    logoutBtn.style.display='inline-block';
+    var ok=window.VM.storageOk();
+    document.getElementById('storageState').textContent = ok?'хранилище: сохранение работает':'хранилище: только в памяти';
+    document.getElementById('storeWarn').style.display = ok?'none':'block';
+    renderOrders(); renderMenu(); fillSettings();
+  }
+
+  document.getElementById('loginBtn').addEventListener('click',function(){
+    var v=document.getElementById('pw').value.trim();
+    if(v==='admin'){ setAuth(true); showDash(); }
+    else { document.getElementById('pw').style.borderColor='#e30613'; }
+  });
+  document.getElementById('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('loginBtn').click(); });
+  logoutBtn.addEventListener('click',function(e){ e.preventDefault(); setAuth(false); location.reload(); });
+
+  /* tabs */
+  document.querySelectorAll('.adm-tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.adm-tabs button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+      document.querySelector('.panel[data-panel="'+b.getAttribute('data-tab')+'"]').classList.add('on');
+    });
+  });
+
+  /* ORDERS */
+  function renderOrders(){
+    var list=window.VM.getBookings();
+    document.getElementById('ordersCount').textContent=list.length;
+    var el=document.getElementById('ordersList');
+    if(!list.length){ el.innerHTML='<p class="muted" style="padding:20px 0">Заявок пока нет. Откройте «Контакты» и отправьте тестовую заявку.</p>'; return; }
+    el.innerHTML='';
+    list.forEach(function(b,i){
+      var d=document.createElement('div'); d.className='bk';
+      d.innerHTML='<div class="h"><span class="who">'+esc(b.name)+' · '+esc(b.phone)+'</span>'+
+        '<button class="x" data-i="'+i+'">Удалить</button></div>'+
+        '<div class="meta">'+[b.date?'Дата: '+esc(b.date):'', b.guests?'Гостей: '+esc(b.guests):'', b.created?esc(b.created):''].filter(Boolean).join(' · ')+'</div>'+
+        (b.comment?'<div class="meta">'+esc(b.comment)+'</div>':'');
+      el.appendChild(d);
+    });
+    el.querySelectorAll('.x').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        window.VM.delBooking(parseInt(btn.getAttribute('data-i'),10));
+        renderOrders();
+      });
+    });
+  }
+  document.getElementById('clearOrders').addEventListener('click',function(){
+    if(confirm('Удалить все заявки?')){ window.VM.clearBookings(); renderOrders(); }
+  });
+
+  /* MENU */
+  var working=null;
+  function renderMenu(){
+    working=window.VM.getMenu();
+    var el=document.getElementById('menuEditor');
+    el.innerHTML='';
+    working.forEach(function(cat,ci){
+      var box=document.createElement('div'); box.className='cat';
+      var h=document.createElement('h3'); h.className='grp-title'; h.style.fontSize='20px';
+      h.innerHTML=esc(cat.title)+' <button class="x" data-delcat="'+ci+'" style="background:none;border:1px solid rgba(255,255,255,.2);color:#bbb;cursor:pointer;font-size:11px;padding:3px 8px;font-family:inherit">удалить раздел</button>';
+      box.appendChild(h);
+      (cat.items||[]).forEach(function(it,ii){
+        var row=document.createElement('div'); row.className='item';
+        row.innerHTML='<input value="'+esc(it.name)+'" data-n="'+ci+'-'+ii+'" placeholder="Название">'+
+          '<input value="'+esc(it.desc||'')+'" data-d="'+ci+'-'+ii+'" placeholder="Описание">'+
+          '<input class="p" type="number" value="'+(it.price||0)+'" data-p="'+ci+'-'+ii+'" placeholder="Цена">'+
+          '<button class="del" data-delitem="'+ci+'-'+ii+'">✕</button>';
+        box.appendChild(row);
+      });
+      var add=document.createElement('button'); add.className='add'; add.textContent='+ добавить блюдо';
+      add.addEventListener('click',function(){
+        collect(); working[ci].items.push({name:'Новое блюдо',desc:'',price:0});
+        renderMenu();
+      });
+      box.appendChild(add);
+      el.appendChild(box);
+    });
+
+    el.querySelectorAll('[data-delitem]').forEach(function(b){
+      b.addEventListener('click',function(){
+        collect();
+        var p=b.getAttribute('data-delitem').split('-').map(Number);
+        working[p[0]].items.splice(p[1],1); renderMenu();
+      });
+    });
+    el.querySelectorAll('[data-delcat]').forEach(function(b){
+      b.addEventListener('click',function(){
+        collect();
+        var ci=parseInt(b.getAttribute('data-delcat'),10);
+        if(confirm('Удалить раздел «'+working[ci].title+'»?')){ working.splice(ci,1); renderMenu(); }
+      });
+    });
+  }
+  function collect(){
+    if(!working) return;
+    document.querySelectorAll('[data-n]').forEach(function(inp){
+      var p=inp.getAttribute('data-n').split('-').map(Number);
+      if(working[p[0]] && working[p[0]].items[p[1]]) working[p[0]].items[p[1]].name=inp.value;
+    });
+    document.querySelectorAll('[data-d]').forEach(function(inp){
+      var p=inp.getAttribute('data-d').split('-').map(Number);
+      if(working[p[0]] && working[p[0]].items[p[1]]) working[p[0]].items[p[1]].desc=inp.value;
+    });
+    document.querySelectorAll('[data-p]').forEach(function(inp){
+      var p=inp.getAttribute('data-p').split('-').map(Number);
+      if(working[p[0]] && working[p[0]].items[p[1]]) working[p[0]].items[p[1]].price=parseInt(inp.value,10)||0;
+    });
+  }
+  document.getElementById('saveMenu').addEventListener('click',function(){
+    collect();
+    var ok=window.VM.setMenu(working);
+    alert(ok?'Меню сохранено. Откройте «Меню» на сайте — изменения на месте.':'Сохранено только в памяти (хранилище недоступно).');
+  });
+  document.getElementById('resetMenu').addEventListener('click',function(){
+    if(confirm('Сбросить меню к исходному?')){ window.VM.resetMenu(); renderMenu(); }
+  });
+  document.getElementById('addCat').addEventListener('click',function(){
+    collect();
+    var t=prompt('Название раздела:','Новый раздел'); if(!t) return;
+    working.push({id:'cat'+Date.now(),title:t,items:[]}); renderMenu();
+  });
+
+  /* SETTINGS */
+  function fillSettings(){
+    var s=window.VM.getSettings();
+    set('s-phone',s.phone); set('s-phoneHref',s.phoneHref); set('s-address',s.address);
+    set('s-hours',s.hours); set('s-rating',s.rating); set('s-reviews',s.reviews);
+  }
+  function set(id,v){ document.getElementById(id).value=v||''; }
+  document.getElementById('saveSettings').addEventListener('click',function(){
+    var s=window.VM.getSettings();
+    s.phone=document.getElementById('s-phone').value;
+    s.phoneHref=document.getElementById('s-phoneHref').value;
+    s.address=document.getElementById('s-address').value;
+    s.hours=document.getElementById('s-hours').value;
+    s.rating=document.getElementById('s-rating').value;
+    s.reviews=document.getElementById('s-reviews').value;
+    var ok=window.VM.setSettings(s);
+    alert(ok?'Настройки сохранены.':'Сохранено только в памяти.');
+  });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  if(isAuth()) showDash();
+})();
+</script>
+</body>
+</html>
