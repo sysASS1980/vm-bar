@@ -18,7 +18,6 @@
       <a class="active" href="menu.html">Меню</a>
       <a href="about.html">О нас</a>
       <a href="contacts.html">Контакты</a>
-      <a href="admin.html">Админка</a>
       <a class="btn-red" href="contacts.html#book">Бронь</a>
     </nav>
     <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
@@ -51,13 +50,19 @@
   <div class="ftr-legal">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+<script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  var menu=window.VM.getMenu();
+document.addEventListener('DOMContentLoaded',async function(){
+  var menu = await window.VM.apiMenu();
+  if(!menu) menu = window.VM.getMenu();
+  render(menu);
+
+  function render(menu){
   var tabsEl=document.getElementById('tabs');
   var panelsEl=document.getElementById('panels');
+  tabsEl.innerHTML=''; panelsEl.innerHTML='';
 
   menu.forEach(function(cat, idx){
     var b=document.createElement('button');
@@ -84,6 +89,7 @@ document.addEventListener('DOMContentLoaded',function(){
     panel.innerHTML=h;
     panelsEl.appendChild(panel);
   });
+  }
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 });
