@@ -4,135 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вечно молодой — бар в Самаре</title>
-<meta name="description" content="Бар «Вечно молодой» в Самаре: бургеры, тако, удон, бильярд и музыка до утра. Ленинградская ул., 77. Демо-версия сайта.">
+<meta name="description" content="Бар «Вечно молодой» в Самаре: бургеры, тако, удон, бильярд и музыка до утра. Ленинградская ул., 77.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="demo-note">Демо-версия сайта · бар «Вечно молодой», Самара</div>
+<div class="sheet">
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>бар · Самара</span></a>
-    <nav class="nav">
-      <a href="menu.html">Меню</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
-      <a class="btn-red" href="contacts.html#book">Бронь</a>
-    </nav>
-    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
-  </div>
+<header class="topbar">
+  <a class="logo" href="index.html"><b>Вечно молодой</b><span>бар · Самара</span></a>
+  <nav class="nav">
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a class="btn-red btn--sm" href="contacts.html#book">Бронь</a>
+  </nav>
+  <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
 </header>
 
-<main>
-  <section class="band">
-    <span class="band-tag">фото · атмосфера бара</span>
-    <div class="band-in">
-      <p class="band-line">Бургеры, тако и лапша · бильярд · музыка до утра. Заходи на ужин — и оставайся до закрытия.</p>
-      <div class="band-cta">
-        <span class="kicker">Открыто <span data-vm="hours">ежедневно · до 02:00</span></span>
-        <a class="btn-red" href="contacts.html#book">Забронировать стол</a>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Вечно<br>молодой</h1>
+      <p>Больше, чем бар. Место для живых людей, хороших разговоров и долгих вечеров в центре Самары — с кухней, бильярдом и музыкой до утра.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="menu.html">Смотреть меню</a>
+        <a class="btn btn--ghost" href="about.html">О баре</a>
       </div>
+    </div>
+    <div class="media media--hero" role="img" aria-label="Капучино на деревянном столе у окна">
+      <img src="img/hero.jpg" alt="Капучино на деревянном столе у окна" onerror="this.remove()">
+      <div class="caption">Хорошие<br>люди<br>вкусная<br>еда<br>яркие дни</div>
     </div>
   </section>
 
-  <div class="title-row">
-    <h1 class="huge outline">Вечно молодой <span class="arrow"></span></h1>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Бургеры</span><span>Тако</span><span>Лапша</span><span>Бильярд</span><span>Музыка</span><span>До утра</span>
+      <span>Бургеры</span><span>Тако</span><span>Лапша</span><span>Бильярд</span><span>Музыка</span><span>До утра</span>
+    </div>
   </div>
 
-  <section class="stats">
-    <div class="stat"><span class="kicker">Рейтинг</span><b><span data-vm="rating">4,8</span> / 5</b></div>
-    <div class="stat"><span class="kicker">Часы работы</span><b>до 02:00</b></div>
-    <div class="stat"><span class="kicker">Бронирование</span><a href="contacts.html#book">Забронировать</a></div>
+  <section class="about" id="about">
+    <div class="media media--about" role="img" aria-label="Гостья с чашкой кофе у окна">
+      <img src="img/about.jpg" alt="Гостья с чашкой кофе у окна" onerror="this.remove()">
+    </div>
+    <div>
+      <p class="eyebrow">О нас</p>
+      <h2>Бар для тех,<br>кто остаётся любопытным</h2>
+      <p>«Вечно молодой» — бар в центре Самары, где хорошая еда встречается с живыми людьми и долгими разговорами. Бургеры, тако, удон — готовим на месте. Бильярд и музыка — по вечерам.</p>
+      <p>Формат простой: без дресс-кода и без спешки. Заходите на ужин, партию в бильярд или просто посидеть до самого закрытия.</p>
+      <a class="more-link" href="about.html">Подробнее о нас</a>
+    </div>
   </section>
 
-  <section class="block">
-    <div class="grid2">
-      <div class="ph tall"><span>фото · интерьер и бильярд</span></div>
-      <div>
-        <p class="kicker kicker-red">Что происходит в баре <a class="chip" href="menu.html">меню</a></p>
-        <h2 class="huge outline" style="font-size:clamp(32px,6vw,80px);margin:14px 0 22px">Атмосфера <span class="arrow"></span></h2>
-        <div class="list">
-          <div class="li"><span class="d">Кухня</span><span class="t">Бургеры, тако, удон — готовим на месте</span></div>
-          <div class="li"><span class="d">Бильярд</span><span class="t">Столы для игры с друзьями</span></div>
-          <div class="li"><span class="d">Музыка</span><span class="t">Атмосферные вечера и танцы на выходных</span></div>
-          <div class="li"><span class="d">До утра</span><span class="t">Открыты до 02:00 каждый день</span></div>
+  <section class="cards">
+    <a class="card" href="menu.html">
+      <b>01</b>
+      <h3>Кухня</h3>
+      <p>Бургеры, тако и лапша — готовим на месте. В меню шесть разделов и 24 позиции.</p>
+    </a>
+    <a class="card" href="about.html">
+      <b>02</b>
+      <h3>Бильярд</h3>
+      <p>Столы для игры с друзьями — можно сыграть партию за ужином.</p>
+    </a>
+    <a class="card" href="about.html">
+      <b>03</b>
+      <h3>Музыка до утра</h3>
+      <p>Атмосферные вечера и танцы на выходных. Открыты ежедневно до 02:00.</p>
+    </a>
+  </section>
+
+  <section class="gallery">
+    <div class="media media--interior" role="img" aria-label="Зал бара с деревянными столами">
+      <img src="img/hall.jpg" alt="Зал бара с деревянными столами" onerror="this.remove()">
+      <div class="caption">Хорошие<br>люди<br>ярче<br>города</div>
+    </div>
+    <div class="media media--cup" role="img" aria-label="Кофе и книга на столе">
+      <img src="img/cup.jpg" alt="Кофе и книга на столе" onerror="this.remove()">
+    </div>
+    <div class="media media--plant" role="img" aria-label="Стена с надписью и растение">
+      <img src="img/wall.jpg" alt="Стена с надписью" onerror="this.remove()">
+      <div class="caption">Люди<br>идеи<br>еда<br>музыка</div>
+    </div>
+    <div class="media media--facade" role="img" aria-label="Вывеска бара на фасаде">
+      <img src="img/facade.jpg" alt="Вывеска бара на фасаде" onerror="this.remove()">
+    </div>
+  </section>
+
+  <section class="claim">
+    <h2>Любопытство сохраняет нас живыми</h2>
+    <p>Бар · люди · большие планы</p>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div>
+      <p class="eyebrow">Контакты</p>
+      <h2>Будем рады вас видеть</h2>
+      <div class="facts">
+        <div class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><strong><a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2077" target="_blank" rel="noopener" data-vm="address">Самара, Ленинградская ул., 77</a></strong><em>Центр Самары</em></div>
         </div>
-        <a class="more-link" href="about.html">Подробнее о нас</a>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><strong data-vm="hours">Ежедневно · до 02:00</strong><em>Без выходных</em></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3A2.5 2.5 0 0 1 17.5 19C10.6 18.4 5.6 13.4 5 6.5A2.5 2.5 0 0 1 6.5 3Z"/></svg>
+          <div><strong><a href="tel:+79371872620" data-vm-href="phone" data-vm="phone">+7 (937) 187-26-20</a></strong><em>Звонки и бронь</em></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8L12 3Z"/></svg>
+          <div><strong><span data-vm="rating">4,8</span> / 5</strong><em><span data-vm="reviews">1176</span> отзывов гостей</em></div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="stats" style="padding:24px 0 34px">
-      <div class="stat"><span class="kicker">Отзывы</span><b><span data-vm="reviews">1176</span></b></div>
-      <div class="stat"><span class="kicker">Кухня</span><b>6 разделов</b></div>
-      <div class="stat"><span class="kicker">Позиций в меню</span><a class="btn-arrow" href="menu.html">Смотреть меню</a></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="cards">
-      <a class="card" href="menu.html">
-        <div class="ph"><span>фото · кухня</span></div>
-        <span class="ttl outline">Кухня</span>
-        <span class="more">Смотреть меню</span>
-      </a>
-      <a class="card" href="about.html">
-        <div class="ph"><span>фото · гости и бильярд</span></div>
-        <span class="ttl outline">Атмосфера</span>
-        <span class="more">О баре</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="grid2 narrow">
-      <div>
-        <p class="kicker kicker-red">Новости бара <span class="chip">новое</span></p>
-        <h2 class="huge outline" style="font-size:clamp(32px,6.5vw,86px);margin-top:14px">Истории <span class="arrow"></span></h2>
-      </div>
-      <div class="list">
-        <div class="li"><span class="d">Кухня</span><span class="t">Обновили меню: новые позиции и цены</span></div>
-        <div class="li"><span class="d">Бар</span><span class="t">Бильярд и вечера с музыкой по выходным</span></div>
-        <div class="li"><span class="d">Отзывы</span><span class="t">4,8 из 5 по <span data-vm="reviews">1176</span> оценкам гостей</span></div>
-        <div class="li"><span class="d">Бронь</span><span class="t">Оставьте заявку — подтвердим бронь</span></div>
-      </div>
-      <a class="more-link" href="contacts.html">Связаться с нами</a>
+    <div class="map" aria-label="Карта: Самара, Ленинградская улица, 77">
+      <span class="label">Самара</span>
+      <span class="pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 22s7.5-6.6 7.5-12A7.5 7.5 0 0 0 4.5 10c0 5.4 7.5 12 7.5 12Z"/><circle cx="12" cy="9.8" r="2.6" fill="#EAE3D7"/></svg>
+      </span>
+      <span class="map__route">
+        <a class="btn btn--solid btn--sm" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2077" target="_blank" rel="noopener">Маршрут</a>
+      </span>
     </div>
   </section>
 </main>
 
-<footer class="ftr">
-  <div class="ftr-grid">
-    <div>
-      <h6>О баре</h6>
-      <a href="menu.html">Меню</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
-      <a href="contacts.html#book">Бронь стола</a>
-    </div>
-    <div>
-      <h6>Информация</h6>
-      <a href="#">Адрес и часы</a>
-      <a href="#">Как добраться</a>
-      <a href="#">Оплата</a>
-    </div>
-    <div>
-      <h6>Мы в сети</h6>
-      <a href="#">Telegram</a>
-      <a href="#">ВКонтакте</a>
-      <a href="#">Яндекс.Карты</a>
-    </div>
-    <div>
-      <h6>Рассылка</h6>
-      <div class="news"><input type="email" placeholder="e-mail" aria-label="E-mail"><button type="button">Отправить</button></div>
-      <p style="color:#6f6f6f;font-size:11px;margin-top:10px">Демо: подписка не отправляется на сервер.</p>
-    </div>
+<footer class="foot">
+  <a class="logo" href="index.html">
+    <b>Вечно молодой</b>
+    <span>бар · Самара</span>
+  </a>
+  <div class="socials">
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="contacts.html#book">Бронь</a>
   </div>
-  <div class="ftr-legal">© 2026 «Вечно молодой» · <span data-vm="address">Самара, Ленинградская ул., 77</span> · <span data-vm="phone">+7 (937) 187-26-20</span> · демо-версия</div>
+  <div class="copy">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+</div>
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
