@@ -4,70 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>О нас — Вечно молодой, бар, Самара</title>
-<meta name="description" content="О баре «Вечно молодой» в Самаре: атмосфера, бильярд, музыка, кухня.">
+<meta name="description" content="О баре «Вечно молодой» в Самаре: атмосфера, бильярд, музыка, кухня. Ленинградская ул., 77.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="demo-note">Демо-версия сайта · бар «Вечно молодой», Самара</div>
+<div class="sheet">
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>бар · Самара</span></a>
-    <nav class="nav">
-      <a href="menu.html">Меню</a>
-      <a class="active" href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
-      <a class="btn-red" href="contacts.html#book">Бронь</a>
-    </nav>
-    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
-  </div>
+<header class="topbar">
+  <a class="logo" href="index.html"><b>Вечно молодой</b><span>бар · Самара</span></a>
+  <nav class="nav">
+    <a href="menu.html">Меню</a>
+    <a class="active" href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a class="btn-red btn--sm" href="contacts.html#book">Бронь</a>
+  </nav>
+  <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
 </header>
 
 <main>
-  <div class="title-row">
+  <div class="page-head">
     <div>
-      <p class="kicker kicker-red">О баре</p>
-      <h1 class="huge outline" style="font-size:clamp(38px,8vw,104px)">О нас <span class="arrow"></span></h1>
+      <p class="eyebrow">О баре</p>
+      <h1>О нас</h1>
     </div>
+    <span class="tagline">Бар · Самара</span>
   </div>
 
-  <section class="block" style="padding-top:26px">
-    <div class="grid2">
-      <div class="ph tall"><span>фото · интерьер</span></div>
-      <div>
-        <p class="kicker">Бар для тех, кто не стареет душой</p>
-        <p style="color:var(--dim);margin:14px 0;font-size:15.5px">«Вечно молодой» — бар в центре Самары для хорошей компании, вкусной еды и долгих вечеров.</p>
-        <p style="color:var(--dim);margin:0 0 8px;font-size:15.5px">Работаем до 02:00: можно спокойно поужинать, сыграть партию в бильярд и остаться на музыку до последнего гостя.</p>
-        <div class="list" style="margin-top:20px">
-          <div class="li"><span class="d">Кухня</span><span class="t">Бургеры, тако, лапша — всё на месте</span></div>
-          <div class="li"><span class="d">Бильярд</span><span class="t">Столы для игры с друзьями</span></div>
-          <div class="li"><span class="d">Музыка</span><span class="t">Атмосферные вечера и танцы</span></div>
-          <div class="li"><span class="d">До утра</span><span class="t">Ежедневно до 02:00</span></div>
-        </div>
-        <a class="more-link" href="menu.html">Смотреть меню</a>
-      </div>
+  <section class="about" id="about">
+    <div class="media media--about" role="img" aria-label="Гости в баре">
+      <img src="img/about.jpg" alt="Гостья с чашкой кофе у окна" onerror="this.remove()">
+    </div>
+    <div>
+      <p class="eyebrow">Бар для тех, кто не стареет душой</p>
+      <h2>Хорошая еда,<br>бильярд и долгие вечера</h2>
+      <p>«Вечно молодой» — бар в центре Самары для хорошей компании, вкусной еды и долгих вечеров.</p>
+      <p>Работаем до 02:00: можно спокойно поужинать, сыграть партию в бильярд и остаться на музыку до последнего гостя.</p>
+      <a class="more-link" href="menu.html">Смотреть меню</a>
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
-    <div class="cards">
-      <div class="card"><div class="ph"><span>фото · гости</span></div><span class="ttl outline">Гости</span></div>
-      <div class="card"><div class="ph"><span>фото · бар</span></div><span class="ttl outline">Бар</span></div>
+  <section class="cards">
+    <div class="card">
+      <b>01</b>
+      <h3>Кухня</h3>
+      <p>Бургеры, тако и лапша — всё готовим на месте. Шесть разделов меню.</p>
     </div>
+    <div class="card">
+      <b>02</b>
+      <h3>Бильярд</h3>
+      <p>Столы для игры с друзьями — партия отлично вписывается в вечер.</p>
+    </div>
+    <div class="card">
+      <b>03</b>
+      <h3>Музыка</h3>
+      <p>Атмосферные вечера и танцы на выходных. Открыты ежедневно до 02:00.</p>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="media media--interior" role="img" aria-label="Зал бара с деревянными столами">
+      <img src="img/hall.jpg" alt="Зал бара с деревянными столами" onerror="this.remove()">
+    </div>
+    <div class="media media--cup" role="img" aria-label="Кофе и книга на столе">
+      <img src="img/cup.jpg" alt="Кофе и книга на столе" onerror="this.remove()">
+    </div>
+    <div class="media media--plant" role="img" aria-label="Стена с надписью и растение">
+      <img src="img/wall.jpg" alt="Стена с надписью" onerror="this.remove()">
+    </div>
+    <div class="media media--facade" role="img" aria-label="Вывеска бара на фасаде">
+      <img src="img/facade.jpg" alt="Вывеска бара на фасаде" onerror="this.remove()">
+    </div>
+  </section>
+
+  <section class="claim">
+    <h2>Любопытство сохраняет нас живыми</h2>
+    <p>Бар · люди · большие планы</p>
   </section>
 </main>
 
-<footer class="ftr">
-  <div class="ftr-grid">
-    <div><h6>О баре</h6><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
-    <div><h6>Информация</h6><a href="#">Адрес и часы</a><a href="#">Как добраться</a></div>
-    <div><h6>Мы в сети</h6><a href="#">Telegram</a><a href="#">ВКонтакте</a></div>
-    <div><h6>Контакты</h6><a href="tel:+79371872620" data-vm-href="phone" data-vm="phone">+7 (937) 187-26-20</a><a href="#" data-vm="address">Самара, Ленинградская ул., 77</a></div>
+<footer class="foot">
+  <a class="logo" href="index.html">
+    <b>Вечно молодой</b>
+    <span>бар · Самара</span>
+  </a>
+  <div class="socials">
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="contacts.html#book">Бронь</a>
   </div>
-  <div class="ftr-legal">© 2026 «Вечно молодой» · демо-версия</div>
+  <div class="copy">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+</div>
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
