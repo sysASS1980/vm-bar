@@ -6,50 +6,55 @@
 <title>Меню — Вечно молодой, бар, Самара</title>
 <meta name="description" content="Меню бара «Вечно молодой»: бургеры, тако, лапша, закуски, салаты, десерты. Самара, Ленинградская ул., 77.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="demo-note">Демо-версия сайта · бар «Вечно молодой», Самара</div>
+<div class="sheet">
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="index.html"><b>Вечно<br>молодой</b><span>бар · Самара</span></a>
-    <nav class="nav">
-      <a class="active" href="menu.html">Меню</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
-      <a class="btn-red" href="contacts.html#book">Бронь</a>
-    </nav>
-    <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
-  </div>
+<header class="topbar">
+  <a class="logo" href="index.html"><b>Вечно молодой</b><span>бар · Самара</span></a>
+  <nav class="nav">
+    <a class="active" href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a class="btn-red btn--sm" href="contacts.html#book">Бронь</a>
+  </nav>
+  <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
 </header>
 
 <main>
-  <div class="title-row">
+  <div class="page-head">
     <div>
-      <p class="kicker kicker-red">Меню бара</p>
-      <h1 class="huge outline" style="font-size:clamp(38px,8vw,104px)">Еда <span class="arrow"></span></h1>
+      <p class="eyebrow">Меню бара</p>
+      <h1>Меню</h1>
     </div>
-    <span class="kicker">Обновляется через Telegram-бота</span>
+    <span class="tagline">Обновляется через Telegram-бота</span>
   </div>
 
-  <section class="block" style="padding-top:26px">
-    <div class="tabs" id="tabs"></div>
-    <div id="panels"></div>
-    <p style="color:#6f6f6f;font-size:12px;margin-top:22px">Демонстрационный ассортимент. Наличие и цены уточняйте у официанта.</p>
-  </section>
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+  <p class="menu-note">Демонстрационный ассортимент. Наличие и цены уточняйте у официанта.</p>
 </main>
 
-<footer class="ftr">
-  <div class="ftr-grid">
-    <div><h6>О баре</h6><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a></div>
-    <div><h6>Информация</h6><a href="#">Адрес и часы</a><a href="#">Как добраться</a></div>
-    <div><h6>Мы в сети</h6><a href="#">Telegram</a><a href="#">ВКонтакте</a></div>
-    <div><h6>Контакты</h6><a href="tel:+79371872620" data-vm-href="phone" data-vm="phone">+7 (937) 187-26-20</a><a href="#" data-vm="address">Самара, Ленинградская ул., 77</a></div>
+<footer class="foot">
+  <a class="logo" href="index.html">
+    <b>Вечно молодой</b>
+    <span>бар · Самара</span>
+  </a>
+  <div class="socials">
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="contacts.html#book">Бронь</a>
   </div>
-  <div class="ftr-legal">© 2026 «Вечно молодой» · демо-версия</div>
+  <div class="copy">© 2026 «Вечно молодой» · демо-версия</div>
 </footer>
 
+</div>
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
