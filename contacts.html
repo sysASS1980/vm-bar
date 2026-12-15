@@ -43,7 +43,7 @@
 
       <div id="book">
         <h2 style="font-size:clamp(24px,4vw,40px)">Забронировать стол</h2>
-        <p class="muted" style="margin-top:8px;font-size:14px">Оставьте заявку — администратор свяжется для подтверждения. Заявка появится в админ-панели.</p>
+        <p class="muted" style="margin-top:8px;font-size:14px">Оставьте заявку — администратор свяжется для подтверждения. Заявка приходит администратору в Telegram.</p>
         <form class="form" id="bookForm" novalidate>
           <div class="row2">
             <div class="f"><label for="name">Имя</label><input id="name" type="text" placeholder="Как к вам обращаться" required></div>
@@ -55,8 +55,8 @@
           </div>
           <div class="f"><label for="comment">Пожелания</label><textarea id="comment" rows="3" placeholder="Бильярд, стол у окна, особые просьбы"></textarea></div>
           <button class="btn-red" type="submit" style="padding:14px">Отправить заявку</button>
-          <div class="form-ok" id="formOk">Заявка сохранена. Она видна в админ-панели → Заявки.</div>
-          <p class="form-note">Демо: данные сохраняются только в этом браузере и не отправляются на сервер.</p>
+          <div class="form-ok" id="formOk">Заявка отправлена. Администратор свяжется с вами для подтверждения.</div>
+          <p class="form-note">Отправляя форму, вы соглашаетесь на обработку контактных данных для бронирования столика.</p>
         </form>
       </div>
     </div>
@@ -79,7 +79,7 @@
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var form=document.getElementById('bookForm'), ok=document.getElementById('formOk');
-  form.addEventListener('submit',function(e){
+  form.addEventListener('submit',async function(e){
     e.preventDefault();
     var name=document.getElementById('name'), phone=document.getElementById('phone');
     if(!name.value.trim()){name.focus();return;}
@@ -90,10 +90,16 @@ document.addEventListener('DOMContentLoaded',function(){
       guests:document.getElementById('guests').value.trim(),
       comment:document.getElementById('comment').value.trim()
     };
+    var sent=true;
+    if(window.VM.enabled()){ sent=await window.VM.apiOrder(payload); }
     window.VM.addBooking(Object.assign({created:new Date().toLocaleString('ru-RU')}, payload));
+    if(window.VM.enabled()){
+      ok.textContent=sent?'Заявка отправлена. Администратор свяжется с вами для подтверждения.':'Не удалось отправить заявку. Позвоните нам: +7 (937) 187-26-20';
+    }else{
+      ok.textContent='Заявка сохранена.';
+    }
     ok.style.display='block';
-    form.reset();
-    if(window.VM.enabled()){ window.VM.apiOrder(payload); }
+    if(sent) form.reset();
   });
 });
 </script>
